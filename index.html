@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio & CV</title>
+
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: #0b1120;
+            background-image: linear-gradient(rgba(11, 17, 32, 0.65), rgba(11, 17, 32, 0.65)), url('DTBKG.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container { max-width: 780px; margin: 30px auto; }
+        .card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.88) 60%, rgba(2, 132, 199, 0.85) 100%);
+            color: white;
+            border-bottom: 3px solid #38bdf8;
+        }
+        .profile-pic {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #38bdf8;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+        }
+        .header h1 { margin: 0 0 8px 0; font-size: 28px; color: #ffffff; }
+        .header p { margin: 0 0 20px 0; color: #cbd5e1; font-size: 16px; }
+        .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+        .contact-links a { color: #f8fafc; text-decoration: none; background: rgba(255, 255, 255, 0.12); padding: 8px 15px; border-radius: 6px; font-size: 14px; transition: 0.2s; }
+        .contact-links a:hover { background: rgba(56, 189, 248, 0.3); }
+        .btn-cv { display: inline-block; background-color: #10b981; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 15px; transition: 0.2s; }
+        .btn-cv:hover { background-color: #059669; }
+        h2 { color: #38bdf8; border-bottom: 1px solid rgba(56, 189, 248, 0.25); padding-bottom: 8px; margin-top: 0; }
+        .job { margin-bottom: 25px; }
+        .job:last-child { margin-bottom: 0; }
+        .job h3 { margin: 0 0 4px 0; font-size: 18px; color: #f8fafc; }
+        .job .meta { color: #94a3b8; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+        .job ul { margin: 0; padding-left: 20px; line-height: 1.6; color: #cbd5e1; }
+        .job li { margin-bottom: 6px; }
+        .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-tag {
+            background: rgba(56, 189, 248, 0.15);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+                /* THEME TOGGLE BUTTON */
+                .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.9);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: 0.2s;
+        }
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        /* LIGHT MODE OVERRIDES (When Dark Mode is switched OFF) */
+        body.light-mode {
+            background-image: linear-gradient(rgba(241, 245, 249, 0.85), rgba(241, 245, 249, 0.85)), url('DTBKG.avif');
+            color: #1e293b;
+        }
+        body.light-mode .card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+        body.light-mode .header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #0284c7 100%);
+            color: white;
+        }
+        body.light-mode h2 { color: #1e3a5f; border-bottom-color: #e2e8f0; }
+        body.light-mode .job h3 { color: #0f172a; }
+        body.light-mode .job .meta { color: #64748b; }
+        body.light-mode .job ul { color: #334155; }
+        body.light-mode .skill-tag {
+            background: #e0f2fe;
+            color: #0369a1;
+            border-color: #bae6fd;
+        }
+        body.light-mode .theme-toggle {
+            background: #ffffff;
+            color: #1e3a5f;
+            border-color: #cbd5e1;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light Mode</button>
+
+    <!-- PROFILE & CONTACT HEADER -->
+    <div class="card header">
+        <img src="AbuhayyahProGithub.jpeg" alt="Profile Photo" class="profile-pic">
+        <h1>Abdulrahman Abuhayyah</h1>
+        <p>Senior Specialist – L2 Application Support | Integration & Middleware Operations @AlrajhiBank Riyadh, Saudi Arabia</p>
+        
+        <div class="contact-links">
+            <a href="Abuhayyah18@hotmail.com">📧 Abuhayyah18@hotmail.com</a>
+            <a href="tel:+966506768818">📱 +966 50 676 8818</a>
+            <a href="https://www.linkedin.com/in/abdulrhman-abuhyyh-a0693961" target="_blank">🔗 LinkedIn Profile</a>
+        </div>
+
+        <!-- DOWNLOAD CV BUTTON (Links to cv.pdf in the same folder) -->
+        <a href="AbdulrahmanAbuhayyahGnr.pdf" download class="btn-cv">📄 Download My CV (PDF)</a>
+    </div>
+
+    <!-- ABOUT ME -->
+    <div class="card">
+        <h2>About Me</h2>
+        <p style="line-height: 1.6;">
+            Integration & Middleware Specialist with 5+ years of experience in enterprise integration, middleware technologies, and mission-critical application support. Experienced in supporting, troubleshooting, and maintaining IBM App Connect Enterprise (ACE), IBM Integration Bus (IIB), IBM DataPower, IBM MQ, and API Connect platforms.
+
+Skilled in resolving complex integration and transaction issues, supporting high-availability environments, and ensuring the stability, reliability, and performance of enterprise applications. Passionate about continuous learning, automation, and delivering reliable integration solutions that support business-critical operations.
+        </p>
+    </div>
+
+    <!-- WORK EXPERIENCE -->
+    <div class="card">
+        <h2>Experiences</h2>
+        
+        <div class="job">
+            <h3>Senior Specialist – L2 Application Support | Integration & Middleware Operations</h3>
+            <div class="meta">Al Rajhi Bank | 2022 – Present • Riyadh, Saudi Arabia </div>
+            <p style="line-height: 1.5; margin: 0;">
+Manage L2 application support and production operations for mission-critical banking applications, enterprise integration platforms, digital channels, and payment systems supporting Retail and Corporate customers.
+Troubleshoot complex application, integration, and financial transaction issues through log analysis, transaction tracing, message-flow investigation, and root cause analysis (RCA).
+Develop, modify, maintain, and troubleshoot IBM IIB/ACE integration flows and ESQL code, including message processing, flow logic, exception handling, and system connectivity.
+Support and administer IBM DataPower, IBM MQ, and IBM API Connect, handling API and messaging issues, policy validation, certificate management, security configurations, connectivity, and deployments.
+Support IBM Cloud Pak for Integration (CP4I) and Red Hat OpenShift environments, including workload monitoring, pod health checks, deployment troubleshooting, application restarts, and production recovery.
+Monitor application and middleware health, service availability, transaction processing, message queues, and integration flows to identify potential issues and minimize service disruption.
+Leverage Generative AI (GenAI) tools to support technical research, troubleshooting, log analysis, knowledge discovery, and operational documentation, improving investigation efficiency and problem resolution.
+Execute middleware and application deployments across SIT, UAT, Production, and Disaster Recovery environments, performing post-deployment validation and service health checks.
+Support Retail and Corporate digital channels, e-Channels, Core Banking services, and interconnected enterprise applications, ensuring reliable transaction processing and service continuity.
+Support critical payment operations involving Saudi Payments, SADAD, and SAMA-related services, investigating failed transactions, processing discrepancies, batch activities, and integration failures.
+Support credit card and Visa transaction operations using Cortex and internal banking systems, investigating transaction discrepancies and payment-related incidents.
+Support IBM Mainframe z/OS-related operations, including JCL, COBOL, CICS, and DB2, with production job monitoring, batch processing, and application issue investigation.
+Coordinate with infrastructure, network, database, security, application, and vendor teams to resolve incidents, implement production changes, support upgrades, and restore critical services.
+Lead operational coordination by assigning tasks, guiding team members, validating technical activities, and supporting incident resolution in line with service availability and operational requirements.
+Participate in disaster recovery activities, production readiness checks, change management, and continuous service improvement initiatives.
+            </p>
+        </div>
+
+        <div class="job">
+            <h3>Software Development Trainee – Bootcamp</h3>
+            <div class="meta">Tuwaiq Academy | October 2021 – February 2022 • Riyadh, Saudi Arabia </div>
+            <p style="line-height: 1.5; margin: 0;">
+                eveloped and deployed web and mobile applications using JavaScript and Swift (iOS development).
+                Integrated applications with RESTful APIs and database systems to enable reliable data exchange and service connectivity.
+                Performed application testing, troubleshooting, and performance optimization to improve functionality and stability.
+                Implemented application integration features and resolved compatibility issues across different platforms and services.
+                Used development and analytics tools to evaluate application performance and support iterative improvements.
+            </p>
+        </div>
+
+        <div class="job">
+            <h3>IT Support Trainee</h3>
+            <div class="meta">Saudi Electricity Company | October 2020 – January 2021 • Riyadh, Saudi Arabia </div>
+            <p style="line-height: 1.5; margin: 0;">
+                Assisted with IT infrastructure support, network troubleshooting, and system availability monitoring.
+Supported routine IT operations, technical issue investigation, and end-user support activities.
+Gained practical exposure to network infrastructure, system administration, data protection, and IT security practices.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>EDUCATION</h2>
+            <p style="line-height: 1.6;">
+                Bachelors – Computer and Network Engineering | Jazan University 
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>LANGUAGES</h2>
+            <p style="line-height: 1.6;">
+                English - Arabic
+            </p>
+        </div>
+
+    
+<!-- TECHNICAL SKILLS -->
+<div class="card">
+    <h2>Technical Skills</h2>
+    <div class="skills">
+        <span class="skill-tag">IBM App Connect Enterprise (ACE)</span>
+        <span class="skill-tag">IBM Integration Bus (IIB)</span>
+        <span class="skill-tag">IBM DataPower</span>
+        <span class="skill-tag">IBM API Connect</span>
+        <span class="skill-tag">IBM MQ</span>
+        <span class="skill-tag">IBM BPM</span>
+        <span class="skill-tag">Apache NiFi</span>
+        <span class="skill-tag">IBM Cloud Pak for Integration (CP4I)</span>
+        <span class="skill-tag">Red Hat OpenShift</span>
+        <span class="skill-tag">API Gateways</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">SOAP / SOAP UI</span>
+        <span class="skill-tag">ESQL</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Mainframe z/OS</span>
+        <span class="skill-tag">COBOL</span>
+        <span class="skill-tag">JCL</span>
+        <span class="skill-tag">CICS</span>
+        <span class="skill-tag">SPUFI</span>
+        <span class="skill-tag">Swift (iOS)</span>
+    </div>
+</div>
+
+<!-- PROFESSIONAL SKILLS -->
+<div class="card">
+    <h2>Professional Skills</h2>
+    <div class="skills">
+        <span class="skill-tag">L2 Application Support</span>
+        <span class="skill-tag">Production Operations</span>
+        <span class="skill-tag">Troubleshooting</span>
+        <span class="skill-tag">Root Cause Analysis (RCA)</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Technical Team Leadership</span>
+        <span class="skill-tag">Deployment Coordination</span>
+        <span class="skill-tag">Incident Management</span>
+        <span class="skill-tag">Digital Transformation</span>
+        <span class="skill-tag">GenAI-Assisted Troubleshooting</span>
+        <span class="skill-tag">Production Monitoring</span>
+    </div>
+</div>
+
+</div>
+
+<script>
+    const themeBtn = document.getElementById("themeBtn");
+
+    // Remember user's previous choice when they reload
+    if (localStorage.getItem("theme") === "light") {
+        document.body.classList.add("light-mode");
+        themeBtn.textContent = "🌙 Dark Mode";
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle("light-mode");
+        if (document.body.classList.contains("light-mode")) {
+            localStorage.setItem("theme", "light");
+            themeBtn.textContent = "🌙 Dark Mode";
+        } else {
+            localStorage.setItem("theme", "dark");
+            themeBtn.textContent = "☀️ Light Mode";
+        }
+    }
+</script>
+
+</body>
+</html>
