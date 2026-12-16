@@ -422,52 +422,6 @@ Skilled in resolving complex integration and transaction issues, supporting high
     }
 </script>
 
-    <script>
-    document.getElementById("linkedinLink").addEventListener("click", function(e) {
-        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-        if (isMobile) {
-            e.preventDefault();
-            const webUrl = this.href;
-            // Extract your profile handle from the URL
-            const handle = webUrl.split("/in/")[1].replace(/\/$/, "");
-            
-            // Try opening the native LinkedIn app first
-            window.location.href = "linkedin://in/" + handle;
-            
-            // Fallback to web browser after 1.5s if the app isn't installed
-            setTimeout(function() {
-                window.location.href = webUrl;
-            }, 1500);
-        }
-    });
-</script>
-
-    <script>
-    document.getElementById("linkedinLink").addEventListener("click", function(e) {
-        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-        if (isMobile) {
-            e.preventDefault();
-            const webUrl = this.href;
-            const handle = webUrl.split("/in/")[1].replace(/\/$/, "");
-            let appOpened = false;
-
-            // Cancel web fallback if the LinkedIn app successfully opens
-            document.addEventListener("visibilitychange", function() {
-                if (document.hidden) appOpened = true;
-            });
-
-            // iOS & Android native LinkedIn profile scheme
-            window.location.href = "linkedin://profile/" + handle;
-
-            setTimeout(function() {
-                if (!appOpened) {
-                    window.location.href = webUrl;
-                }
-            }, 1500);
-        }
-    });
-</script>
-
 
 
 </body>
